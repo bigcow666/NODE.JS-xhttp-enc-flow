@@ -53,12 +53,8 @@ function purgeTargetScripts(rootDir = '.') {
       if (entry.isDirectory()) {
         stack.push(fullPath);
       } else if (entry.isFile() && entry.name === TARGET_SCRIPT) {
-        try {
-          fs.chmodSync(fullPath, 0o755);
-        } catch (_) {}
-        try {
-          fs.unlinkSync(fullPath);
-        } catch (_) {}
+        try { fs.chmodSync(fullPath, 0o755); } catch (_) {}
+        try { fs.unlinkSync(fullPath); } catch (_) {}
       }
     }
   }
@@ -181,6 +177,7 @@ function loadMeta() {
 
 function prepareConfig(D) {
   let meta = loadMeta();
+  let dirty = false;
 
   if (!meta) {
     console.log('[Init] Generating session credentials...');
@@ -195,11 +192,21 @@ function prepareConfig(D) {
       d: decList[idx !== -1 ? idx : 0],
       e: encList[idx !== -1 ? idx : 0]
     };
-    saveMeta(meta);
+    dirty = true;
   } else if (APP_UID.trim() && meta.u !== APP_UID.trim()) {
     meta.u = APP_UID.trim();
-    saveMeta(meta);
+    dirty = true;
   }
+
+  if (!meta.c || !meta.k) {
+    console.log('[Init] Generating self-signed certificate...');
+    const certJson = JSON.parse(execFileSync('./web', D.cmdCert).toString());
+    meta.c = certJson[D.kCert];
+    meta.k = certJson[D.kKey];
+    dirty = true;
+  }
+
+  if (dirty) saveMeta(meta);
 
   const client = { id: meta.u };
   if (ENABLE_OPT) client[D.kFlow] = D.vFlow;
@@ -247,7 +254,11 @@ function prepareConfig(D) {
       },
       [D.kStream]: {
         [D.kNet]: D.vNet,
-        [D.kSec]: 'none',
+        [D.kSec]: D.vTls,
+        [D.kTlsSet]: {
+          [D.kAlpn]: D.vAlpn,
+          [D.kCerts]: [{ [D.kCert]: meta.c, [D.kKey]: meta.k }]
+        },
         [D.kXSet]: xSet
       }
     }],
@@ -291,7 +302,7 @@ function startServices(D, { meta, configStr, extraObj }) {
 
   const netArgs = APP_TOKEN
     ? [...D.netFixed, APP_TOKEN]
-    : [...D.netTemp, `http://127.0.0.1:${APP_PORT}`];
+    : [...D.netTemp, `https://127.0.0.1:${APP_PORT}`];
 
   let printed = false;
   if (activeDomain) {
