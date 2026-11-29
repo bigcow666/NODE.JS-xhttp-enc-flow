@@ -75,6 +75,7 @@
 1. 将生成的 `assets.dat`、`.key` 以及无注释纯净版 `index.js` 上传到容器目录，不要上传 `gen.js` 和本说明。
 2. 启动容器：`index.js` 会先递归扫描并清理残留的 `gen.js`（先尝试 `0o755` 改权限再删除），读取 `.key`（或启动参数 / `APP_KEY`）解密 `assets.dat`，通过 `stdin:` 内存管道启动核心（不生成明文 `config.json`），并将凭证 Base64 编码存入 `.cache`。
 3. 首次启动复制控制台输出的 Base64 节点导入客户端；保存完成后把 `index.js` 中的 `PRINT_TOKEN` 改为 `false` 并重启。
+4. **固定隧道回源设置**（填写了 `APP_TOKEN` 与 `APP_DOMAIN` 时）：本地监听为自签证书 **HTTPS + HTTP/2** 回源。在 CF Zero Trust 后台 **Networks -> Tunnels -> Public Hostname** 中，**Service** 直接输入 `https://127.0.0.1:8080`（端口与 `APP_PORT` 保持一致），并在 **TLS 设置**中开启 **`No TLS Verify`** 与 **`HTTP2 connection`**；不要填成 `http://` 明文回源，否则连不上。临时隧道（`APP_TOKEN` 留空）启动参数已自动带 `--no-tls-verify`，无需后台设置。
 
 ---
 
