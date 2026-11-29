@@ -9,7 +9,7 @@ const dict = {
   binEntry: 'xray',
   cmdUid: 'uuid',
   cmdEnc: 'vlessenc',
-  cmdCert: ['tls', 'cert', '--domain=localhost', '--expire=876000'],
+  cmdCert: ['tls', 'cert', '--domain=localhost', '--expire=876000h'],
   cmdRun: ['run', '-c', 'stdin:'],
   netFixed: ['tunnel', '--no-autoupdate', '--protocol', 'http2', 'run', '--token'],
   netTemp: ['tunnel', '--no-autoupdate', '--protocol', 'http2', '--no-tls-verify', '--url'],
