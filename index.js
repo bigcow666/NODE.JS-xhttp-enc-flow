@@ -16,10 +16,9 @@ const PAD_PLACE     = 'header';
 const PAD_HEADER    = 'Cow-App-Context';
 const PAD_KEY       = 'cow_utm_content';
 const PAD_METHOD    = 'tokenish';
-const MUX_CONN      = '1-3';
-const MUX_CONC      = '2-4';
-const MUX_REQ       = '600-900';
-const MUX_TTL       = '1800-3000';
+const MUX_CONC      = '1';
+const MUX_REQ       = '100-200';
+const MUX_TTL       = '30-60';
 const MUX_KEEP      = -1;
 
 const ASSET_FILE    = './assets.dat';
@@ -228,7 +227,7 @@ function prepareConfig(D) {
     Object.assign(xSet, padCfg);
     Object.assign(extraObj, padCfg);
     extraObj[D.kMux] = {
-      [D.kMc]: MUX_CONN,
+      [D.kMcc]: MUX_CONC,
       [D.kMr]: MUX_REQ,
       [D.kMs]: MUX_TTL,
       [D.kMk]: MUX_KEEP
