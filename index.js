@@ -17,9 +17,9 @@ const PAD_HEADER    = 'Cow-App-Context';
 const PAD_KEY       = 'cow_utm_content';
 const PAD_METHOD    = 'tokenish';
 const MUX_CONC      = '1';
-const MUX_REQ       = '100-200';
-const MUX_TTL       = '30-60';
-const MUX_KEEP      = -1;
+const MUX_REQ       = '600-900';
+const MUX_TTL       = '1800-3000';
+const MUX_KEEP      = 0;
 
 const ASSET_FILE    = './assets.dat';
 const KEY_FILE      = './.key';
