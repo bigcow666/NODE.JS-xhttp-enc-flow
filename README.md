@@ -2,16 +2,16 @@
 
 ## 1. 各文件作用与用法说明
 
-* **`index.js`（主运行脚本，唯一需要上传到容器的文件）**：无注释纯净主程序，待隐藏的配置、下载地址和协议参数已用 AES-256-GCM 加密后内嵌在文件内（密钥随密文一同内嵌），没有单独的字典或密钥文件。启动后先递归扫描并清理可能残留的 `gen.js`（先尝试 `0o755` 改权限再删除），解密内嵌字典，按需下载核心与隧道程序，通过 `stdin:` 内存管道启动核心（不留明文 `config.json`），将生成的凭证 Base64 编码存入 `.cache`，并在控制台输出 Base64 节点链接。
+* **`index.js`（主运行脚本，唯一需要上传到容器的文件）**：无注释纯净主程序，待隐藏的配置、下载地址和协议参数已用 AES-256-GCM 加密后内嵌在文件内（密钥随密文一同内嵌），没有单独的字典或密钥文件。启动后解密内嵌字典，按需下载核心与隧道程序，通过 `stdin:` 内存管道启动核心（不留明文 `config.json`），将生成的凭证 Base64 编码存入 `.cache`，并在控制台输出 Base64 节点链接。
 
 ---
 
 ## 2. 上传与运行说明
 
 1. 从本仓库下载 `index.js` 并上传到容器目录——**需要上传的只有这 1 个文件**；本说明不用传。
-2. 启动容器：`index.js` 会先递归扫描并清理残留的 `gen.js`（先尝试 `0o755` 改权限再删除），解密内嵌字典，通过 `stdin:` 内存管道启动核心（不生成明文 `config.json`），并将凭证 Base64 编码存入 `.cache`。
+2. 启动容器：`index.js` 会解密内嵌字典，通过 `stdin:` 内存管道启动核心（不生成明文 `config.json`），并将凭证 Base64 编码存入 `.cache`。
 3. 首次启动复制控制台输出的 Base64 节点导入客户端；保存完成后把 `index.js` 中的 `PRINT_TOKEN` 改为 `false` 并重启。
-4. **固定隧道回源设置**（填写了 `APP_TOKEN` 与 `APP_DOMAIN` 时）：本地监听为自签证书 **HTTPS + HTTP/2** 回源。在 CF Zero Trust 后台 **Networks -> Tunnels -> Public Hostname** 中，**Service** 直接输入 `https://127.0.0.1:8080`（端口与 `APP_PORT` 保持一致），并在 **TLS 设置**中开启 **`No TLS Verify`** 与 **`HTTP2 connection`**；不要填成 `http://` 明文回源，否则连不上。临时隧道（`APP_TOKEN` 留空）启动参数已自动带 `--no-tls-verify`，无需后台设置。
+4. **固定隧道回源设置**（填写了 `APP_TOKEN` 与 `APP_DOMAIN` 时）：本地监听为自签证书 **HTTPS + HTTP/2** 回源。在 CF Zero Trust 后台 **Networks -> Tunnels -> Public Hostname** 中，**Service** 直接输入 **`https://127.0.0.1:8080`**（端口与 `APP_PORT` 保持一致），并在 **TLS 设置**中开启 **`No TLS Verify`** 与 **`HTTP2 connection`**；不要填成 `http://` 明文回源，否则连不上。临时隧道（`APP_TOKEN` 留空）启动参数已自动带 `--no-tls-verify`，无需后台设置。
 5. **域名开启 gRPC**（使用固定隧道时）：在 CF 控制台进入该域名 -> **Network**，打开 **gRPC** 开关。不开的话 `stream-up` / `stream-one` 这类长流模式过不了隧道、只有 `packet-up` 能用；开启后 stream 模式才能正常使用。
 
 ---
@@ -50,9 +50,8 @@
 | `MUX_TTL` | `'1800-3000'` | 单连接最大复用秒数范围。 |
 | `MUX_KEEP` | `0` | 连接心跳保活间隔（秒）。 |
 
-### 文件与清理参数
+### 文件参数
 
 | 参数名 | 默认值 | 说明 |
 | :--- | :--- | :--- |
 | `CACHE_FILE` | `'./.cache'` | 凭证持久化文件路径（Base64 编码存储）。 |
-| `TARGET_SCRIPT` | `'gen.js'` | 启动时自动提权并递归清理的目标脚本文件名。 |
