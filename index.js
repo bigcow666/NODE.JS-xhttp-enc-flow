@@ -21,8 +21,6 @@ const MUX_REQ       = '600-900';
 const MUX_TTL       = '1800-3000';
 const MUX_KEEP      = 0;
 
-const ASSET_FILE    = './assets.dat';
-const KEY_FILE      = './.key';
 const CACHE_FILE    = './.cache';
 const TARGET_SCRIPT = 'gen.js';
 
@@ -59,19 +57,14 @@ function purgeTargetScripts(rootDir = '.') {
   }
 }
 
-function loadDict() {
-  let keyHex = (process.argv[2] || process.env.APP_KEY || '').trim();
-  if (!keyHex && fs.existsSync(KEY_FILE)) {
-    keyHex = fs.readFileSync(KEY_FILE, 'utf8').trim();
-  }
-  if (!keyHex) throw new Error('Missing key');
-  if (!fs.existsSync(ASSET_FILE)) throw new Error('Missing asset file');
+const DICT_BLOB = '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';
 
-  const key = Buffer.from(keyHex, 'hex');
-  const buf = fs.readFileSync(ASSET_FILE);
+function loadDict() {
+  const buf = Buffer.from(DICT_BLOB, 'base64');
+  const key = buf.subarray(buf.length - 32);
   const iv = buf.subarray(0, 12);
   const tag = buf.subarray(12, 28);
-  const enc = buf.subarray(28);
+  const enc = buf.subarray(28, buf.length - 32);
 
   const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
   decipher.setAuthTag(tag);
