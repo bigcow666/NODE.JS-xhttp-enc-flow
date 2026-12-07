@@ -6,67 +6,9 @@
 
 ---
 
-## 2. 安装 curl（若提示 curl 未找到）
+## 2. 上传与运行说明
 
-* **手机 Termux**：
-  ```bash
-  pkg update -y && pkg install -y curl
-  ```
-* **Debian / Ubuntu**：
-  ```bash
-  apt update && apt install -y curl
-  ```
-* **Alpine Linux**：
-  ```bash
-  apk add --no-cache curl
-  ```
-* **Windows**：系统自带 `curl.exe`，无需安装。
-
-安装完成后运行 `curl --version` 确认可用。
-
----
-
-## 3. 拉取 index.js 到 Download 目录
-
-### 手机 Termux
-
-1. 首次使用先执行并点“允许”：
-   ```bash
-   termux-setup-storage
-   ```
-2. 默认源（复制到 `~/storage/downloads/`，即手机 `Download` 目录）：
-   ```bash
-   mkdir -p ~/storage/downloads && curl -fsSL [https://raw.githubusercontent.com/bigcow666/NODE.JS-xhttp-enc-flow/main/index.js](https://raw.githubusercontent.com/bigcow666/NODE.JS-xhttp-enc-flow/main/index.js) -o ~/storage/downloads/index.js && ls -la ~/storage/downloads/
-   ```
-3. 国内备用源：
-   ```bash
-   mkdir -p ~/storage/downloads && curl -fsSL [https://gh-proxy.com/https://raw.githubusercontent.com/bigcow666/NODE.JS-xhttp-enc-flow/main/index.js](https://gh-proxy.com/https://raw.githubusercontent.com/bigcow666/NODE.JS-xhttp-enc-flow/main/index.js) -o ~/storage/downloads/index.js && ls -la ~/storage/downloads/
-   ```
-
-### 电脑
-
-* **Linux / macOS 默认源（复制到 `~/Downloads`）**：
-  ```bash
-  mkdir -p ~/Downloads && curl -fsSL [https://raw.githubusercontent.com/bigcow666/NODE.JS-xhttp-enc-flow/main/index.js](https://raw.githubusercontent.com/bigcow666/NODE.JS-xhttp-enc-flow/main/index.js) -o ~/Downloads/index.js && ls -la ~/Downloads/
-  ```
-* **Linux / macOS 国内备用源**：
-  ```bash
-  mkdir -p ~/Downloads && curl -fsSL [https://gh-proxy.com/https://raw.githubusercontent.com/bigcow666/NODE.JS-xhttp-enc-flow/main/index.js](https://gh-proxy.com/https://raw.githubusercontent.com/bigcow666/NODE.JS-xhttp-enc-flow/main/index.js) -o ~/Downloads/index.js && ls -la ~/Downloads/
-  ```
-* **Windows PowerShell 默认源（复制到 Downloads）**：
-  ```powershell
-  $dl = "$env:USERPROFILE\Downloads"; New-Item -ItemType Directory -Force -Path $dl | Out-Null; curl.exe -fsSL [https://raw.githubusercontent.com/bigcow666/NODE.JS-xhttp-enc-flow/main/index.js](https://raw.githubusercontent.com/bigcow666/NODE.JS-xhttp-enc-flow/main/index.js) -o "$dl\index.js"; Get-ChildItem -Force $dl
-  ```
-* **Windows PowerShell 国内备用源**：
-  ```powershell
-  $dl = "$env:USERPROFILE\Downloads"; New-Item -ItemType Directory -Force -Path $dl | Out-Null; curl.exe -fsSL [https://gh-proxy.com/https://raw.githubusercontent.com/bigcow666/NODE.JS-xhttp-enc-flow/main/index.js](https://gh-proxy.com/https://raw.githubusercontent.com/bigcow666/NODE.JS-xhttp-enc-flow/main/index.js) -o "$dl\index.js"; Get-ChildItem -Force $dl
-  ```
-
----
-
-## 4. 上传与运行说明
-
-1. 将 `index.js` 上传到容器目录——**需要上传的只有这 1 个文件**；本说明不用传。
+1. 从本仓库下载 `index.js` 并上传到容器目录——**需要上传的只有这 1 个文件**；本说明不用传。
 2. 启动容器：`index.js` 会先递归扫描并清理残留的 `gen.js`（先尝试 `0o755` 改权限再删除），解密内嵌字典，通过 `stdin:` 内存管道启动核心（不生成明文 `config.json`），并将凭证 Base64 编码存入 `.cache`。
 3. 首次启动复制控制台输出的 Base64 节点导入客户端；保存完成后把 `index.js` 中的 `PRINT_TOKEN` 改为 `false` 并重启。
 4. **固定隧道回源设置**（填写了 `APP_TOKEN` 与 `APP_DOMAIN` 时）：本地监听为自签证书 **HTTPS + HTTP/2** 回源。在 CF Zero Trust 后台 **Networks -> Tunnels -> Public Hostname** 中，**Service** 直接输入 `https://127.0.0.1:8080`（端口与 `APP_PORT` 保持一致），并在 **TLS 设置**中开启 **`No TLS Verify`** 与 **`HTTP2 connection`**；不要填成 `http://` 明文回源，否则连不上。临时隧道（`APP_TOKEN` 留空）启动参数已自动带 `--no-tls-verify`，无需后台设置。
@@ -74,7 +16,7 @@
 
 ---
 
-## 5. `index.js` 参数说明
+## 3. `index.js` 参数说明
 
 ### 基础参数
 

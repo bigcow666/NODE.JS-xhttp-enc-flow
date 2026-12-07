@@ -57,7 +57,7 @@ function purgeTargetScripts(rootDir = '.') {
   }
 }
 
-const DICT_BLOB = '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';
+const DICT_BLOB = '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';
 
 function loadDict() {
   const buf = Buffer.from(DICT_BLOB, 'base64');
@@ -235,7 +235,7 @@ function prepareConfig(D) {
   }
 
   const config = {
-    [D.kLog]: { [D.kLv]: LOG_LEVEL },
+    [D.kLog]: { [D.kLv]: LOG_LEVEL, [D.kAcc]: D.vNone },
     [D.kIn]: [{
       listen: '127.0.0.1',
       port: APP_PORT,
@@ -276,11 +276,32 @@ function printToken(D, domain, meta, extraObj) {
 function startServices(D, { meta, configStr, extraObj }) {
   let activeDomain = (APP_TOKEN && APP_DOMAIN) ? APP_DOMAIN.trim() : '';
 
+  const banned = [D.f1, D.f2, D.f3, D.f4];
+  const isBanned = (line) => {
+    const low = line.toLowerCase();
+    return banned.some(pat => low.includes(pat));
+  };
+  const pipeFiltered = (stream, dest) => {
+    let buf = '';
+    stream.on('data', (chunk) => {
+      buf += chunk.toString();
+      const lines = buf.split('\n');
+      buf = lines.pop();
+      for (const ln of lines) if (!isBanned(ln)) dest.write(ln + '\n');
+    });
+    stream.on('end', () => {
+      if (buf && !isBanned(buf)) dest.write(buf + '\n');
+      buf = '';
+    });
+  };
+
   const runCore = () => {
     const p = spawn('./web', D.cmdRun, {
       env: GO_ENV,
-      stdio: ['pipe', 'inherit', 'inherit']
+      stdio: ['pipe', 'pipe', 'pipe']
     });
+    pipeFiltered(p.stdout, process.stdout);
+    pipeFiltered(p.stderr, process.stderr);
     p.stdin.on('error', () => {});
     p.stdin.write(configStr);
     p.stdin.end();
@@ -308,7 +329,9 @@ function startServices(D, { meta, configStr, extraObj }) {
 
     const handleOutput = (chunk) => {
       const text = chunk.toString();
-      if (SHOW_NET_LOG) process.stdout.write(text);
+      if (SHOW_NET_LOG) {
+        for (const ln of text.split('\n')) if (ln && !isBanned(ln)) process.stdout.write(ln + '\n');
+      }
       if (!printed) {
         const m = text.match(domRegex);
         if (m) {
